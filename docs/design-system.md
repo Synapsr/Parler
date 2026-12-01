@@ -42,7 +42,7 @@ and open <http://localhost:1420/preview.html> (see
 
 **Tints** colour the icon tiles; each area keeps its own so people learn where
 they are: transcription violet, shortcut amber, microphone red, text blue,
-general stone. Services: Groq amber, OpenAI green, Fireworks red, custom blue.
+general stone. Services: Groq amber, OpenAI green, Fireworks red, custom blue, on this computer stone (a laptop).
 Services are shown with an icon and tint, never a borrowed logo; Parler Cloud,
 being Parler's own, wears the Parler mark with a cloud badge (`CloudMark`).
 `ProviderMark` picks the right one for a service.

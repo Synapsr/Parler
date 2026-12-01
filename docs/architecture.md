@@ -267,7 +267,7 @@ Built on the [design system](design-system.md).
 | --- | --- |
 | `App.tsx`, `state.tsx` | Loads settings, status, history and totals once, then follows backend events. |
 | `ui/` | The design system's components. |
-| `onboarding/` | Welcome → service (Parler Cloud suggested first; your own key or server behind a link) → Parler Cloud sign-in, or the key (checked on paste) → macOS permissions → shortcut → first dictation, each with its animated scene. |
+| `onboarding/` | Welcome → service (Parler Cloud suggested first; on this computer, and your own key or server, behind two links) → Parler Cloud sign-in, the model download (on this computer), or the key (checked on paste) → macOS permissions → shortcut → a request for a GitHub star (not with Parler Cloud) → first dictation, each with its animated scene. |
 | `pages/` | Home (shortcut, totals, recent dictations), History (unsent dictations first, then every dictation, searchable), Vocabulary, Settings. |
 | `components/` | The sidebar, the history list and the unsent dictations, the shortcut recorder, the service form logic, the Parler Cloud sign-in and account, sending the log to support. |
 | `overlay/` | The pill: level bars, phases, synthesized sound cues. |

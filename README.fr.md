@@ -63,7 +63,7 @@ Un appui bref au lieu d'un appui long garde l'écoute ouverte jusqu'au suivant. 
 | **Barre des menus et zone de notification** | Lancer une dictée, copier la dernière transcription, ouvrir l'historique. Peut se lancer à l'ouverture de session. |
 | **Plus de 30 langues parlées** | Détection automatique, ou choisissez la vôtre pour une transcription plus rapide et plus juste. |
 | **Clair ou sombre** | Ou selon votre système. Interface en 12 langues. |
-| **Votre micro** | Celui du système ou celui de votre choix. Les sons peuvent être coupés. |
+| **Votre micro** | Celui du système ou celui de votre choix. Les sons peuvent être coupés, et *Couper le son pendant la dictée* fait taire la musique et les vidéos pendant que vous parlez. |
 | **Se met à jour seul** | Les nouvelles versions s'installent entre deux dictées, et seulement si elles portent la signature du projet. |
 
 ## Services de transcription et tarifs
@@ -143,7 +143,7 @@ Sous Wayland, le collage passe par `wtype` ou `ydotool` si l'un des deux est ins
 
 ### Compiler depuis les sources
 
-Nécessite [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ et [pnpm](https://pnpm.io) 10.
+Nécessite [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 22.12+, [pnpm](https://pnpm.io) 10, [CMake](https://cmake.org) et un compilateur C++. Sous Windows et Linux, installez aussi le [SDK Vulkan](https://vulkan.lunarg.com) (et SPIRV-Headers sous Windows) : voir [docs/contributing.md](docs/contributing.md#setup).
 
 ```sh
 git clone https://github.com/Synapsr/Parler.git
@@ -152,6 +152,8 @@ pnpm install
 pnpm tauri dev      # lancer en développement
 pnpm tauri build    # produire un installeur pour votre système
 ```
+
+`pnpm tauri build` signe aussi les fichiers de mise à jour : il lui faut la clé de signature du projet. Sans elle, lancez `pnpm tauri build --config '{"bundle":{"createUpdaterArtifacts":false}}'`.
 
 Sous Linux, installez aussi les [prérequis de Tauri](https://tauri.app/start/prerequisites/#linux) et `libasound2-dev libpulse-dev libxtst-dev libxkbcommon-dev`. Pour travailler sur l'interface seule, lancez `pnpm dev` et ouvrez <http://localhost:1420/preview.html> : pas besoin de compiler le Rust. Plus de détails dans [docs/contributing.md](docs/contributing.md).
 

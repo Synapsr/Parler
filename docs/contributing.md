@@ -6,7 +6,7 @@ setting, ask whether a better default would do.
 ## Setup
 
 - [Rust](https://rustup.rs) 1.88 or newer
-- [Node.js](https://nodejs.org) 20+ and [pnpm](https://pnpm.io) 10
+- [Node.js](https://nodejs.org) 22.12+ and [pnpm](https://pnpm.io) 10
 - [CMake](https://cmake.org) and a C++ compiler (Xcode's command line tools,
   Visual Studio's C++ workload, or GCC): the speech engine for transcription
   on this computer is built from source
