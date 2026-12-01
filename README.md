@@ -63,7 +63,7 @@ A quick tap instead of a hold keeps listening until your next press. You can cli
 | **Menu bar and tray** | Start a dictation, copy the last transcript or open the history. Can start at login. |
 | **30+ spoken languages** | Auto-detect, or pick yours for faster, more accurate results. |
 | **Light or dark** | Or follow your system. The interface speaks 12 languages. |
-| **Your microphone** | Use the system default or pick one. Sound cues can be turned off. |
+| **Your microphone** | Use the system default or pick one. Sound cues can be turned off, and *Mute while dictating* makes music and videos go quiet while you speak. |
 | **Updates itself** | New versions install between two dictations, and only when signed by the project. |
 
 ## Speech-to-text providers and pricing
@@ -143,7 +143,7 @@ Pasting on Wayland uses `wtype` or `ydotool` when one of them is installed. Othe
 
 ### Build from source
 
-Requires [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 20+ and [pnpm](https://pnpm.io) 10.
+Requires [Rust](https://rustup.rs) 1.88+, [Node.js](https://nodejs.org) 22.12+, [pnpm](https://pnpm.io) 10, [CMake](https://cmake.org) and a C++ compiler. On Windows and Linux, also install the [Vulkan SDK](https://vulkan.lunarg.com) (and SPIRV-Headers on Windows): see [docs/contributing.md](docs/contributing.md#setup).
 
 ```sh
 git clone https://github.com/Synapsr/Parler.git
@@ -152,6 +152,8 @@ pnpm install
 pnpm tauri dev      # run in development
 pnpm tauri build    # build an installer for your platform
 ```
+
+`pnpm tauri build` also signs the update files, so it needs the project's signing key. Without it, run `pnpm tauri build --config '{"bundle":{"createUpdaterArtifacts":false}}'`.
 
 On Linux, also install the [Tauri prerequisites](https://tauri.app/start/prerequisites/#linux) and `libasound2-dev libpulse-dev libxtst-dev libxkbcommon-dev`. To work on the interface alone, run `pnpm dev` and open <http://localhost:1420/preview.html>: no Rust build needed. More in [docs/contributing.md](docs/contributing.md).
 
